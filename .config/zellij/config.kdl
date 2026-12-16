@@ -1,0 +1,147 @@
+// ~/.config/zellij/config.kdl
+// docs: https://zellij.dev/documentation/
+//
+// 普段はロックしておき、キーは中のアプリ（nvim / Claude Code / fish）に渡す。
+// zellij を操作するときだけ Ctrl+g を押す。右下に出る一覧はモードのキーだけなので、
+// 1文字で済む操作は下の表を見る。
+//
+//   いつでも       Shift+矢印    ペイン移動（左右の端では隣のタブへ）
+//                  Alt+n         ペインを追加
+//                  Alt+g         フローティングペインの表示 / 非表示
+//                  Alt+[ ]       レイアウト切り替え
+//
+//   Ctrl+g のあと  - \           上下 / 左右に分割
+//                  h j k l       ペイン移動
+//                  z x           最大化 / 閉じる
+//                  c 1〜9        タブを作る / 番号のタブへ
+//                  e             タブ内の全ペインに同時入力
+//                  g G D         lazygit / gh dash / lazydocker をポップアップ
+//                  w d           セッション一覧 / デタッチ
+//                  p t r m s o   Pane / Tab / Resize / Move / Scroll / Session モード
+//                  Ctrl+g        中のアプリに Ctrl+g を送る
+
+// ------------------------------------------------------------
+// 見た目
+// ------------------------------------------------------------
+
+// 定義は themes/mocha-mauve.kdl
+theme "mocha-mauve"
+
+pane_frame_style "full"
+ui {
+    pane_frames {
+        rounded_corners true
+    }
+}
+
+// 画面を広く使うため、下のバーは隠す。出したいときは Ctrl+g → p → Shift+z
+bars_hidden_on_start "status-bar"
+
+show_startup_tips false
+
+// 初回のセットアップ画面でキー設定を選ぶと、このファイルが上書きされるため出さない
+show_setup_screen false
+
+// ------------------------------------------------------------
+// 操作系
+// ------------------------------------------------------------
+
+// $EDITOR を設定していないので明示する（Ctrl+g → s → e で開く）
+scrollback_editor "nvim"
+
+// default プリセットは Ctrl+s / Ctrl+o / Ctrl+p などを zellij が取り、
+// nvim や Claude Code に届かなくなるので使わない
+// 土台のキーは zellij setup --dump-keybinds unlock-first で見られる
+keybinds preset="unlock-first" {
+    // AeroSpace が先に取るので届かない。残すと、使えないキーがヒントに出る
+    unbind "Alt h" "Alt j" "Alt k" "Alt l" "Alt Left" "Alt Right" "Alt f" "Alt =" "Alt -"
+    // fish の履歴検索（Alt+上下）、Claude Code のモデル切り替え（Alt+p）と fast モード（Alt+o）に譲る
+    unbind "Alt Up" "Alt Down" "Alt p" "Alt o"
+    // 上で外したキーと対になる操作
+    unbind "Alt +" "Alt i" "Alt Shift p"
+
+    shared_among "normal" "locked" {
+        // tmux.conf と同じ
+        bind "Shift Left" { MoveFocusOrTab "Left"; }
+        bind "Shift Right" { MoveFocusOrTab "Right"; }
+        bind "Shift Down" { MoveFocus "Down"; }
+        bind "Shift Up" { MoveFocus "Up"; }
+
+        // Alt+f は AeroSpace、Alt+w はセッション一覧の画面が使う
+        bind "Alt g" { ToggleFloatingPanes; }
+    }
+
+    // Ctrl+g を tmux の prefix のように使い、1回操作したらロックに戻る
+    // - \ e は tmux.conf と、h j k l z x c 1〜9 d w は tmux / herdr の標準と同じ
+    normal {
+        bind "-" { NewPane "Down"; SwitchToMode "Locked"; }
+        bind "\\" { NewPane "Right"; SwitchToMode "Locked"; }
+
+        bind "h" { MoveFocus "Left"; SwitchToMode "Locked"; }
+        bind "j" { MoveFocus "Down"; SwitchToMode "Locked"; }
+        bind "k" { MoveFocus "Up"; SwitchToMode "Locked"; }
+        bind "l" { MoveFocus "Right"; SwitchToMode "Locked"; }
+
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "Locked"; }
+        bind "x" { CloseFocus; SwitchToMode "Locked"; }
+        bind "e" { ToggleActiveSyncTab; SwitchToMode "Locked"; }
+
+        bind "c" { NewTab; SwitchToMode "Locked"; }
+        bind "1" { GoToTab 1; SwitchToMode "Locked"; }
+        bind "2" { GoToTab 2; SwitchToMode "Locked"; }
+        bind "3" { GoToTab 3; SwitchToMode "Locked"; }
+        bind "4" { GoToTab 4; SwitchToMode "Locked"; }
+        bind "5" { GoToTab 5; SwitchToMode "Locked"; }
+        bind "6" { GoToTab 6; SwitchToMode "Locked"; }
+        bind "7" { GoToTab 7; SwitchToMode "Locked"; }
+        bind "8" { GoToTab 8; SwitchToMode "Locked"; }
+        bind "9" { GoToTab 9; SwitchToMode "Locked"; }
+
+        bind "d" { Detach; }
+        bind "w" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "Locked"
+        }
+
+        // Claude Code の Ctrl+g（外部エディタ）も使えるように、2回押しで渡す
+        // 7 は Ctrl+g の文字コード
+        bind "Ctrl g" { Write 7; SwitchToMode "Locked"; }
+
+        bind "g" {
+            Run "lazygit" {
+                floating true
+                close_on_exit true
+                x "5%"
+                y "5%"
+                width "90%"
+                height "90%"
+            }
+            SwitchToMode "Locked"
+        }
+        bind "G" {
+            Run "gh" "dash" {
+                floating true
+                close_on_exit true
+                x "5%"
+                y "5%"
+                width "90%"
+                height "90%"
+            }
+            SwitchToMode "Locked"
+        }
+        bind "D" {
+            Run "lazydocker" {
+                floating true
+                close_on_exit true
+                x "5%"
+                y "5%"
+                width "90%"
+                height "90%"
+            }
+            SwitchToMode "Locked"
+        }
+    }
+}

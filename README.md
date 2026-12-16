@@ -29,7 +29,8 @@ dotfiles/
 │   ├── fish/       # Fish shell configuration
 │   ├── herdr/      # Herdr config
 │   ├── nvim/       # Neovim configuration
-│   └── tmux/       # Tmux configuration
+│   ├── tmux/       # Tmux configuration
+│   └── zellij/     # Zellij configuration
 ├── home/          # Home directory dotfiles
 │   ├── .gitconfig
 │   └── .ideavimrc

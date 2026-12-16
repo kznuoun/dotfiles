@@ -1,0 +1,133 @@
+// Catppuccin Mocha の配色に Mauve のアクセント。gh-dash のテーマと同じパレットを使う
+// palette: https://catppuccin.com/palette/
+//
+// 組み込みの catppuccin-mocha を使わないのは、非アクティブの枠まで明るく、
+// どのペインにいるか見分けにくいため
+themes {
+    mocha-mauve {
+        // バーとメニューの文字
+        text_unselected {
+            base "#cdd6f4"
+            background "#11111b"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#cba6f7"
+            emphasis_3 "#f5c2e7"
+        }
+        text_selected {
+            base "#cdd6f4"
+            background "#45475a"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#cba6f7"
+            emphasis_3 "#f5c2e7"
+        }
+
+        // タブとキーのヒント
+        ribbon_selected {
+            base "#11111b"
+            background "#cba6f7"
+            emphasis_0 "#1e1e2e"
+            emphasis_1 "#1e1e2e"
+            emphasis_2 "#1e1e2e"
+            emphasis_3 "#1e1e2e"
+        }
+        ribbon_unselected {
+            base "#bac2de"
+            background "#313244"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#cba6f7"
+            emphasis_3 "#f5c2e7"
+        }
+        ribbon_hover {
+            base "#cdd6f4"
+            background "#585b70"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#cba6f7"
+            emphasis_3 "#f5c2e7"
+        }
+
+        // ペインの枠。highlight はモードに入っている間の色
+        frame_selected {
+            base "#cba6f7"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#f5c2e7"
+            emphasis_3 "#b4befe"
+        }
+        frame_unselected {
+            base "#6c7086"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#cba6f7"
+            emphasis_3 "#f5c2e7"
+        }
+        frame_highlight {
+            base "#fab387"
+            emphasis_0 "#f5c2e7"
+            emphasis_1 "#fab387"
+            emphasis_2 "#fab387"
+            emphasis_3 "#fab387"
+        }
+
+        // セッション一覧や設定画面
+        table_title {
+            base "#cba6f7"
+            background "#11111b"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        table_cell_selected {
+            base "#cdd6f4"
+            background "#45475a"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        table_cell_unselected {
+            base "#cdd6f4"
+            background "#11111b"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        list_selected {
+            base "#cdd6f4"
+            background "#45475a"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+        list_unselected {
+            base "#cdd6f4"
+            background "#11111b"
+            emphasis_0 "#fab387"
+            emphasis_1 "#89dceb"
+            emphasis_2 "#a6e3a1"
+            emphasis_3 "#f5c2e7"
+        }
+
+        // コマンドペインの終了コード
+        exit_code_success {
+            base "#a6e3a1"
+            emphasis_0 "#89dceb"
+            emphasis_1 "#11111b"
+            emphasis_2 "#f5c2e7"
+            emphasis_3 "#89b4fa"
+        }
+        exit_code_error {
+            base "#f38ba8"
+            emphasis_0 "#f9e2af"
+            emphasis_1 "#fab387"
+            emphasis_2 "#f5c2e7"
+            emphasis_3 "#89dceb"
+        }
+    }
+}
